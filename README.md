@@ -82,7 +82,8 @@ The app looks for the data files in the repo root, so both versions share the sa
   - `FoodStore.cs`: the C++ logic ported to C#, plus loading and saving the data files
   - `UiKit.cs`: colours, fonts and the custom-drawn controls
   - `MainForm.cs`: the window and its pages
-- `customers.txt`, `orders.txt`: sample data the program loads at startup
+- `customers.txt`, `orders.txt`: sample data the program loads at startup (mock customers and past orders)
+- `Test Cases/`: 18 screenshots of the WinForms frontend, one per scenario (sign-up, login, ordering, checkout, order history and account edits, including the error cases)
 - `Problem solving project documentation.pdf`: the project documentation
 
 ---

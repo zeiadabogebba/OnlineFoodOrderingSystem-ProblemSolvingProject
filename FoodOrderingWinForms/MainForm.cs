@@ -343,14 +343,14 @@ internal sealed class MainForm : Form
 
         (regName, regNameHint) = AddField(register, "Full name", "e.g. Mohab Ibrahim", NameHint, pad, Ui.S(104), col);
         (regEmail, regEmailHint) = AddField(register, "Email", "e.g. mohab1@example.com", EmailHint, pad + col + Ui.S(20), Ui.S(104), col);
-        (regPhone, regPhoneHint) = AddField(register, "Phone", "e.g. 01012345678", PhoneHint, pad, Ui.S(204), col);
-        (regAddress, regAddressHint) = AddField(register, "Address", "Street, building, floor", "Where we deliver by default", pad + col + Ui.S(20), Ui.S(204), col);
+        (regPhone, regPhoneHint) = AddField(register, "Phone", "e.g. 01012345678", PhoneHint, pad, Ui.S(214), col);
+        (regAddress, regAddressHint) = AddField(register, "Address", "Street, building, floor", "Where we deliver by default", pad + col + Ui.S(20), Ui.S(214), col);
         regPhone.Box.KeyPress += (_, e) => { if (!char.IsControl(e.KeyChar) && !char.IsAsciiDigit(e.KeyChar)) e.Handled = true; };
 
-        var regButton = new PillButton { Text = "Create account", Bounds = new Rectangle(pad, Ui.S(312), regW - pad * 2, Ui.S(46)) };
+        var regButton = new PillButton { Text = "Create account", Bounds = new Rectangle(pad, Ui.S(324), regW - pad * 2, Ui.S(46)) };
         regButton.Click += (_, _) => Register();
         regMessage = Ui.Text("", Ui.Font(9f), Ui.Red, autoSize: false);
-        regMessage.SetBounds(pad, Ui.S(366), regW - pad * 2, Ui.S(22));
+        regMessage.SetBounds(pad, Ui.S(378), regW - pad * 2, Ui.S(22));
 
         register.Controls.AddRange(new Control[] { regTitle, regSub, regButton, regMessage });
 
@@ -366,7 +366,7 @@ internal sealed class MainForm : Form
         caption.Location = new Point(x, y);
         var field = new InputField(placeholder) { Bounds = new Rectangle(x, y + Ui.S(24), width, Ui.S(42)) };
         var hintLabel = Ui.Text(hint, Ui.Font(8.75f), Ui.Muted, autoSize: false);
-        hintLabel.SetBounds(x, y + Ui.S(70), width, Ui.S(20));
+        hintLabel.SetBounds(x, y + Ui.S(70), width, Ui.S(36));
         hintLabel.Tag = hint;
         parent.Controls.AddRange(new Control[] { caption, field, hintLabel });
         return (field, hintLabel);
@@ -488,7 +488,8 @@ internal sealed class MainForm : Form
     private void FitMenuCards()
     {
         int gap = Ui.S(18), min = Ui.S(232);
-        int available = menuGrid.ClientSize.Width - Ui.S(4);
+        // Leave room for the vertical scrollbar even when it's hidden, so filtering never adds a horizontal one.
+        int available = menuGrid.Width - SystemInformation.VerticalScrollBarWidth - Ui.S(4);
         if (available <= min) return;
         // FlowLayoutPanel counts every card's right margin, the last one in a row included.
         int columns = Math.Max(1, available / (min + gap));
@@ -838,7 +839,7 @@ internal sealed class MainForm : Form
     private void BuildAccountPage()
     {
         int cardW = Ui.S(660), pad = Ui.S(28);
-        var card = new RoundedPanel { Bounds = new Rectangle(0, 0, cardW, Ui.S(456)) };
+        var card = new RoundedPanel { Bounds = new Rectangle(0, 0, cardW, Ui.S(468)) };
 
         accountAvatar = new Avatar { Bounds = new Rectangle(pad, pad, Ui.S(64), Ui.S(64)), Font = Ui.Font(18f, semibold: true) };
         accountTitle = Ui.Text("", Ui.Font(15f, semibold: true), Ui.Ink);
@@ -852,11 +853,11 @@ internal sealed class MainForm : Form
         int col = (cardW - pad * 2 - Ui.S(20)) / 2;
         (accName, accNameHint) = AddField(card, "Full name", "", NameHint, pad, Ui.S(136), col);
         (accEmail, accEmailHint) = AddField(card, "Email", "", EmailHint, pad + col + Ui.S(20), Ui.S(136), col);
-        (accPhone, accPhoneHint) = AddField(card, "Phone", "", PhoneHint, pad, Ui.S(236), col);
-        (accAddress, accAddressHint) = AddField(card, "Address", "", "Your default delivery address", pad + col + Ui.S(20), Ui.S(236), col);
+        (accPhone, accPhoneHint) = AddField(card, "Phone", "", PhoneHint, pad, Ui.S(246), col);
+        (accAddress, accAddressHint) = AddField(card, "Address", "", "Your default delivery address", pad + col + Ui.S(20), Ui.S(246), col);
         accPhone.Box.KeyPress += (_, e) => { if (!char.IsControl(e.KeyChar) && !char.IsAsciiDigit(e.KeyChar)) e.Handled = true; };
 
-        var save = new PillButton { Text = "Save changes", Glyph = Ui.GlyphSave, Bounds = new Rectangle(pad, Ui.S(350), Ui.S(190), Ui.S(46)) };
+        var save = new PillButton { Text = "Save changes", Glyph = Ui.GlyphSave, Bounds = new Rectangle(pad, Ui.S(362), Ui.S(190), Ui.S(46)) };
         save.Click += (_, _) => SaveAccount();
         var discard = new PillButton
         {
@@ -865,11 +866,11 @@ internal sealed class MainForm : Form
             HoverFill = Ui.Bg,
             TextColor = Ui.Ink,
             BorderColor = Ui.Line,
-            Bounds = new Rectangle(pad + Ui.S(204), Ui.S(350), Ui.S(130), Ui.S(46)),
+            Bounds = new Rectangle(pad + Ui.S(204), Ui.S(362), Ui.S(130), Ui.S(46)),
         };
         discard.Click += (_, _) => LoadAccount();
         var note = Ui.Text("Leave a field empty to keep what's there now.", Ui.Font(8.75f), Ui.Muted);
-        note.Location = new Point(pad, Ui.S(410));
+        note.Location = new Point(pad, Ui.S(422));
         card.Controls.AddRange(new Control[] { save, discard, note });
 
         accountPage.Controls.Add(card);

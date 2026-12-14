@@ -1,3 +1,4 @@
-1,1,2,274.00,miu,2,1,Garlic Bread,1,60.00,9,Molten Cake,1,140.00
-2,2,2,318.80,miu,1,5,Sea Food Pasta,1,240.00
-3,2,2,66.80,miu,1,13,Water,1,15.00
+1,1,2,475.60,14 Makram Ebeid St - Nasr City - Cairo,3,1,Garlic Bread,2,60.00,8,Pizza,1,210.00,14,Soda,2,25.00
+2,2,2,514.80,8 Road 9 - Maadi - Cairo,3,5,Sea Food Pasta,1,240.00,10,Cheesecake,1,90.00,15,Ice tea,1,85.00
+3,1,2,1282.00,14 Makram Ebeid St - Nasr City - Cairo,3,6,Steak,1,770.00,3,Mozzarella Sticks,1,90.00,16,Ice coffee,2,120.00
+4,1,2,845.20,14 Makram Ebeid St - Nasr City - Cairo,3,7,Lasagna,1,360.00,11,Brownies,2,160.00,13,Water,2,15.00
